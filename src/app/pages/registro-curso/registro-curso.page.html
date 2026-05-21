@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Curso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="cursoForm" (ngSubmit)="guardarCurso()">
+    
+    <ion-item lines="full">
+      <ion-label position="floating">Nombre del Curso</ion-label>
+      <ion-input type="text" formControlName="nombre"></ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="cursoForm.get('nombre')?.touched && cursoForm.get('nombre')?.invalid">
+      <small *ngIf="cursoForm.get('nombre')?.errors?.['required']">El nombre es obligatorio.</small>
+      <small *ngIf="cursoForm.get('nombre')?.errors?.['minlength']">Debe tener mínimo 5 caracteres.</small>
+    </div>
+
+    <ion-item lines="full">
+      <ion-label position="floating">Instructor</ion-label>
+      <ion-input type="text" formControlName="instructor"></ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="cursoForm.get('instructor')?.touched && cursoForm.get('instructor')?.invalid">
+      <small *ngIf="cursoForm.get('instructor')?.errors?.['required']">El nombre del instructor es obligatorio.</small>
+    </div>
+
+    <ion-item lines="full">
+      <ion-label position="floating">Duración (Horas)</ion-label>
+      <ion-input type="number" formControlName="duracion"></ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="cursoForm.get('duracion')?.touched && cursoForm.get('duracion')?.invalid">
+      <small *ngIf="cursoForm.get('duracion')?.errors?.['required']">La duración es obligatoria.</small>
+      <small *ngIf="cursoForm.get('duracion')?.errors?.['min']">La duración debe ser mayor a 5 horas.</small>
+    </div>
+
+    <ion-item lines="full">
+      <ion-label position="floating">Cupos Disponibles</ion-label>
+      <ion-input type="number" formControlName="cupos"></ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="cursoForm.get('cupos')?.touched && cursoForm.get('cupos')?.invalid">
+      <small *ngIf="cursoForm.get('cupos')?.errors?.['required']">La cantidad de cupos es obligatoria.</small>
+      <small *ngIf="cursoForm.get('cupos')?.errors?.['pattern']">Debe ser un número entero positivo.</small>
+    </div>
+
+    <div class="ion-padding-top">
+      <ion-button expand="block" type="submit" [disabled]="cursoForm.invalid">
+        Guardar Curso
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>
